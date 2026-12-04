@@ -18,4 +18,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest -v
-      - run: python inventory.py --disk-path .
+      - name: Validate CLI output without logging inventory
+        run: >-
+          python -c "import json, subprocess, sys;
+          data = json.loads(subprocess.check_output([sys.executable, 'inventory.py', '--disk-path', '.']));
+          assert data['schema_version'] == 1"
