@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "system": {"os": "Linux", "architecture": "x86_64", "python": "3.12.0"},
+  "cpu": {"logical_count": 8},
+  "disk": {"total_bytes": 1000000000, "used_bytes": 250000000, "free_bytes": 750000000}
+}
